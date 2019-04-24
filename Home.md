@@ -233,3 +233,21 @@ to
 pair_t int_t int_t
 ```
 The latter case is much more easily understood. As a caveat, type annotations don't work anymore, which is a feature that I intend to support and will create future updates for.
+
+### Printer
+
+The Printer module provides functions that format and print the complicated data structures that users inevitably get from executing code. Specifically, the module includes important functions that print both the stack and the instructions of a Michelson program. The stack functions are listed below:
+
+```ocaml
+val print_stack : type stack_ty. stack_ty Script_ir_nodes.stack_ty -> stack_ty Script_interpreter.stack -> unit
+
+val print_ex_stack : ex_typed_stack -> unit
+
+val print_instructions_descr : ('bef, 'aft) Script_ir_nodes.descr -> unit
+
+val print_instructions_lambda : ('bef, 'aft) Script_ir_nodes.lambda -> unit
+
+val print_node : Michelson_v1_primitives.prim Micheline.canonical -> unit
+
+val print_data : type a. a Script_ir_nodes.ty -> a -> unit
+```
